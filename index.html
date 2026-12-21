@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duck Race! 🦆</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Local Libraries for true offline use -->
+    <script src="xlsx.full.min.js"></script>
+    <script src="papaparse.min.js"></script>
+</head>
+<body class="no-header">
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="app">
+        <div class="left-panel">
+            <video id="intro-video" playsinline></video>
+        </div >
+        <div class="right-panel">
+            <main>
+                <!-- Setup Section -->
+                <section id="setup-section" class="card">
+                    <div id="upload-step" class="upload-area">
+                        <div class="upload-icon">📁</div >
+                        <input type="file" id="file-input" accept=".csv, .xlsx" />
+                        <label for="file-input" class="btn btn-primary">
+                            <span >Choose File</span >
+                        </label>
+                        <p id="file-name">No file selected</p>
+                    </div >
+                    
+                    <div id="confirm-step" class="hidden">
+                        <div class="stat-row">
+                            <div class="stat-box">
+                                <span class="stat-label">Total Names in Pool</span >
+                                <span id="total-count" class="stat-value">0</span >
+                            </div >
+                        </div >
+
+                        <div class="action-row">
+                            <button id="next-btn" class="btn btn-mega">NEXT ➡️</button>
+                        </div >
+                    </div >
+
+                    <div id="start-controls" class="hidden">
+                        <div class="action-row">
+                            <button id="start-race-btn" class="btn btn-mega">START</button>
+                            <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                        </div >
+                    </div >
+                </section>
+
+                <!-- Race Section -->
+                <section id="race-section" class="hidden">
+                    <div class="race-container">
+                        <canvas id="race-canvas"></canvas>
+                    </div >
+                </section>
+
+                <!-- Result Section -->
+                <section id="result-section" class="hidden">
+                    <div class="winner-container">
+                        <div class="winner-card">
+                            <div class="winner-glow"></div >
+                            <div class="winner-badge">WINNER</div >
+                            <div id="winner-name"></div >
+                            <div id="winner-icon"></div >
+                        </div >
+                    </div >
+
+                    <div class="result-actions">
+                        <button id="remove-winner-btn" class="btn btn-danger">Remove Winner & Next Race</button>
+                        <div class="secondary-actions">
+                            <button id="play-again-btn" class="btn btn-primary">Keep & Play Again</button>
+                            <button id="back-to-setup-btn" class="btn btn-secondary">Back to Setup</button>
+                        </div >
+                    </div >
+                </section>
+            </main>
+        </div >
+    </div >
+
+    <div id="error-message" class="error-toast hidden"></div >
+
+    <script src="script.js"></script>
+</body >
+</html >
