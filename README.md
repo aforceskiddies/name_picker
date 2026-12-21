@@ -1,4 +1,4 @@
-# Duck Race 🦆
+# Name Picker
 
 Offline-first single-page web app for a fun name drawing / race game. Upload a list of names via CSV or XLSX, confirm the pool, and run an animated HTML5 Canvas race where the ducks finish randomly. Winner is celebrated with confetti and a teddy-bear illustration. Supports “Remove Winner & Next Race” loop.
 
